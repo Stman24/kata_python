@@ -39,11 +39,14 @@ class TestPartie2Heritage(unittest.TestCase):
                 "   → Appelez super().__init__(nom, valeur) dans __init__ de Equipement."
             ),
         )
+        attendu = "épée en acier"
+        obtenu = e.nom
         self.assertEqual(
-            e.nom, "épée en acier",
+            obtenu, attendu,
             msg=(
-                "❌ Equipement.nom a une mauvaise valeur.\n"
-                "   → Equipement('épée en acier', 150, 20).nom doit valoir 'épée en acier'."
+                f"❌ Equipement.nom est incorrect.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}"
             ),
         )
 
@@ -56,11 +59,14 @@ class TestPartie2Heritage(unittest.TestCase):
                 "   → Appelez super().__init__(nom, valeur) dans __init__ de Equipement."
             ),
         )
+        attendu = 150
+        obtenu = e.valeur
         self.assertEqual(
-            e.valeur, 150,
+            obtenu, attendu,
             msg=(
-                "❌ Equipement.valeur a une mauvaise valeur.\n"
-                "   → Equipement('épée en acier', 150, 20).valeur doit valoir 150."
+                f"❌ Equipement.valeur est incorrect.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}"
             ),
         )
 
@@ -74,23 +80,28 @@ class TestPartie2Heritage(unittest.TestCase):
                 "   Ajoutez self.bonus_attaque = bonus_attaque dans __init__."
             ),
         )
+        attendu = 20
+        obtenu = e.bonus_attaque
         self.assertEqual(
-            e.bonus_attaque, 20,
+            obtenu, attendu,
             msg=(
-                "❌ Equipement.bonus_attaque a une mauvaise valeur.\n"
-                "   → Equipement('épée en acier', 150, 20).bonus_attaque doit valoir 20."
+                f"❌ Equipement.bonus_attaque est incorrect.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}"
             ),
         )
 
     def test_equipement_decrire(self):
         e = Equipement("épée en acier", 150, 20)
+        attendu = "Équipement: épée en acier, Valeur: 150 pièces d'or, Bonus: +20"
+        obtenu = e.decrire()
         self.assertEqual(
-            e.decrire(),
-            "Équipement: épée en acier, Valeur: 150 pièces d'or, Bonus: +20",
+            obtenu, attendu,
             msg=(
-                "❌ Equipement.decrire() ne retourne pas la bonne chaîne.\n"
-                "   → Attendu : \"Équipement: épée en acier, Valeur: 150 pièces d'or, Bonus: +20\"\n"
-                "   Attention : 'Équipement' prend un accent, et le bonus s'affiche avec un '+' devant."
+                f"❌ Equipement.decrire() retourne une mauvaise chaîne.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}\n"
+                f"   Attention : 'Équipement' prend un accent, et le bonus s'affiche avec '+' devant."
             ),
         )
 
@@ -103,11 +114,14 @@ class TestPartie2Heritage(unittest.TestCase):
                 "   → Appelez super().__init__(nom, valeur) dans __init__ de Consommable."
             ),
         )
+        attendu = "potion de soin"
+        obtenu = c.nom
         self.assertEqual(
-            c.nom, "potion de soin",
+            obtenu, attendu,
             msg=(
-                "❌ Consommable.nom a une mauvaise valeur.\n"
-                "   → Consommable('potion de soin', 30, 'soigne 50 PV').nom doit valoir 'potion de soin'."
+                f"❌ Consommable.nom est incorrect.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}"
             ),
         )
 
@@ -120,11 +134,14 @@ class TestPartie2Heritage(unittest.TestCase):
                 "   → Appelez super().__init__(nom, valeur) dans __init__ de Consommable."
             ),
         )
+        attendu = 30
+        obtenu = c.valeur
         self.assertEqual(
-            c.valeur, 30,
+            obtenu, attendu,
             msg=(
-                "❌ Consommable.valeur a une mauvaise valeur.\n"
-                "   → Consommable('potion de soin', 30, 'soigne 50 PV').valeur doit valoir 30."
+                f"❌ Consommable.valeur est incorrect.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}"
             ),
         )
 
@@ -138,23 +155,28 @@ class TestPartie2Heritage(unittest.TestCase):
                 "   Ajoutez self.effet = effet dans __init__."
             ),
         )
+        attendu = "soigne 50 PV"
+        obtenu = c.effet
         self.assertEqual(
-            c.effet, "soigne 50 PV",
+            obtenu, attendu,
             msg=(
-                "❌ Consommable.effet a une mauvaise valeur.\n"
-                "   → Consommable('potion de soin', 30, 'soigne 50 PV').effet doit valoir 'soigne 50 PV'."
+                f"❌ Consommable.effet est incorrect.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}"
             ),
         )
 
     def test_consommable_decrire(self):
         c = Consommable("potion de soin", 30, "soigne 50 PV")
+        attendu = "Consommable: potion de soin, Valeur: 30 pièces d'or, Effet: soigne 50 PV"
+        obtenu = c.decrire()
         self.assertEqual(
-            c.decrire(),
-            "Consommable: potion de soin, Valeur: 30 pièces d'or, Effet: soigne 50 PV",
+            obtenu, attendu,
             msg=(
-                "❌ Consommable.decrire() ne retourne pas la bonne chaîne.\n"
-                "   → Attendu : \"Consommable: potion de soin, Valeur: 30 pièces d'or, Effet: soigne 50 PV\"\n"
-                "   Vérifiez la ponctuation et les espaces."
+                f"❌ Consommable.decrire() retourne une mauvaise chaîne.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}\n"
+                f"   Vérifiez la ponctuation et les espaces."
             ),
         )
 

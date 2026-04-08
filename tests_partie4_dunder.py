@@ -12,44 +12,57 @@ class TestPartie4Dunder(unittest.TestCase):
 
     def test_repr(self):
         o = Objet("épée", 5)
+        attendu = "Objet('épée', 5)"
+        obtenu = repr(o)
         self.assertEqual(
-            repr(o), "Objet('épée', 5)",
+            obtenu, attendu,
             msg=(
-                "❌ __repr__ ne retourne pas la bonne chaîne.\n"
-                "   → Attendu : \"Objet('épée', 5)\"\n"
-                "   Ajoutez dans Objet : def __repr__(self): return f\"Objet('{self.nom}', {self.valeur})\""
+                f"❌ __repr__ ne retourne pas la bonne chaîne.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}\n"
+                f"   Ajoutez : def __repr__(self): return f\"Objet('{{self.nom}}', {{self.valeur}})\""
             ),
         )
 
     def test_repr_autre_objet(self):
         o = Objet("bouclier", 80)
+        attendu = "Objet('bouclier', 80)"
+        obtenu = repr(o)
         self.assertEqual(
-            repr(o), "Objet('bouclier', 80)",
+            obtenu, attendu,
             msg=(
-                "❌ __repr__ ne retourne pas la bonne chaîne pour Objet('bouclier', 80).\n"
-                "   → Attendu : \"Objet('bouclier', 80)\"\n"
-                "   Le format doit fonctionner pour n'importe quel nom et valeur."
+                f"❌ __repr__ retourne une mauvaise chaîne.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}\n"
+                f"   Le format doit fonctionner pour n'importe quel nom et valeur."
             ),
         )
 
     def test_str_retourne_meme_chose_que_decrire(self):
         o = Objet("potion", 20)
+        obtenu_str = str(o)
+        obtenu_decrire = o.decrire()
         self.assertEqual(
-            str(o), o.decrire(),
+            obtenu_str, obtenu_decrire,
             msg=(
-                "❌ __str__ doit retourner la même chose que decrire().\n"
-                "   → Ajoutez dans Objet : def __str__(self): return self.decrire()"
+                f"❌ __str__ doit retourner la même chose que decrire().\n"
+                f"   str(o)    : {obtenu_str!r}\n"
+                f"   decrire() : {obtenu_decrire!r}\n"
+                f"   Ajoutez : def __str__(self): return self.decrire()"
             ),
         )
 
     def test_str_contenu(self):
         o = Objet("épée", 5)
+        attendu = "Objet: épée, Valeur: 5 pièces d'or"
+        obtenu = str(o)
         self.assertEqual(
-            str(o), "Objet: épée, Valeur: 5 pièces d'or",
+            obtenu, attendu,
             msg=(
-                "❌ __str__ ne retourne pas la bonne chaîne.\n"
-                "   → Attendu : \"Objet: épée, Valeur: 5 pièces d'or\"\n"
-                "   __str__ doit déléguer à decrire()."
+                f"❌ __str__ ne retourne pas la bonne chaîne.\n"
+                f"   Obtenu  : {obtenu!r}\n"
+                f"   Attendu : {attendu!r}\n"
+                f"   __str__ doit déléguer à decrire()."
             ),
         )
 
@@ -106,8 +119,8 @@ class TestPartie4Dunder(unittest.TestCase):
             o1 < o2,
             msg=(
                 "❌ Un objet moins cher doit être 'inférieur' à un objet plus cher.\n"
-                "   → Ajoutez dans Objet :\n"
-                "     def __lt__(self, other): return self.valeur < other.valeur"
+                f"   caillou (valeur=1) < épée (valeur=50) devrait être True.\n"
+                "   → Ajoutez : def __lt__(self, other): return self.valeur < other.valeur"
             ),
         )
 
@@ -118,6 +131,7 @@ class TestPartie4Dunder(unittest.TestCase):
             o1 < o2,
             msg=(
                 "❌ Un objet plus cher ne doit pas être 'inférieur' à un objet moins cher.\n"
+                f"   épée légendaire (valeur=9000) < potion (valeur=10) devrait être False.\n"
                 "   → __lt__ doit comparer self.valeur < other.valeur."
             ),
         )
@@ -125,12 +139,15 @@ class TestPartie4Dunder(unittest.TestCase):
     def test_lt_permet_tri_liste(self):
         inventaire = [Objet("épée", 50), Objet("potion", 10), Objet("bouclier", 80)]
         triee = sorted(inventaire)
+        obtenu = [o.valeur for o in triee]
+        attendu = [10, 50, 80]
         self.assertEqual(
-            [o.valeur for o in triee], [10, 50, 80],
+            obtenu, attendu,
             msg=(
-                "❌ sorted() sur une liste d'Objet ne produit pas le bon ordre.\n"
-                "   → Le tri doit se faire par valeur croissante grâce à __lt__.\n"
-                "   Attendu : [10, 50, 80]"
+                f"❌ sorted() sur une liste d'Objet ne produit pas le bon ordre.\n"
+                f"   Obtenu  : {obtenu}\n"
+                f"   Attendu : {attendu}\n"
+                f"   Le tri doit se faire par valeur croissante grâce à __lt__."
             ),
         )
 
