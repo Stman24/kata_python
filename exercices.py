@@ -12,12 +12,20 @@
 # =============================================================
 # ÉNONCÉ :
 #   Créez la classe Objet représentant un objet dans l'inventaire
-#   d'un personnage RPG. Chaque objet a un nom et une valeur en
-#   pièces d'or. La classe doit permettre de décrire l'objet sous
-#   forme de chaîne de caractères via une méthode decrire().
+#   d'un personnage RPG.
+#
+#   __init__(self, nom, valeur) :
+#     - self.nom    ← le nom de l'objet (str)
+#     - self.valeur ← sa valeur en pièces d'or (int)
+#
+#   decrire(self) :
+#     - retourne une chaîne au format exact :
+#       "Objet: <nom>, Valeur: <valeur> pièces d'or"
 #
 #   Exemple :
 #     o = Objet("épée rouillée", 5)
+#     o.nom     →  "épée rouillée"
+#     o.valeur  →  5
 #     o.decrire()  →  "Objet: épée rouillée, Valeur: 5 pièces d'or"
 
 class Objet:
